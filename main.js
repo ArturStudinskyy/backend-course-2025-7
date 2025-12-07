@@ -1,3 +1,4 @@
+require('dotenv').config();
 const { Command } = require('commander');
 const express = require('express');
 const multer = require('multer');
@@ -9,9 +10,13 @@ const swaggerJsdoc = require('swagger-jsdoc');
 const program = new Command();
 
 program
-  .requiredOption('-H, --host <host>', 'адреса сервера')
-  .requiredOption('-p, --port <port>', 'порт сервера')
-  .requiredOption('-c, --cache <path>', 'шлях до директорії кешу');
+  .option('-H, --host <host>', 'адреса сервера', process.env.HOST || '0.0.0.0')
+  .option('-p, --port <port>', 'порт сервера', process.env.PORT || 3000)
+  .option(
+    '-c, --cache <path>',
+    'шлях до директорії кешу',
+    process.env.CACHE_DIR || './cache'
+  );
 
 program.parse(process.argv);
 const options = program.opts();
