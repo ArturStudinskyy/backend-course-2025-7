@@ -1,0 +1,33 @@
+{
+  "name": "backend-course-2025-6",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "dev": "nodemon main.js",
+    "debug": "node --inspect=0.0.0.0:9229 main.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArturStudinskyy/backend-course-2025-7.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ArturStudinskyy/backend-course-2025-7/issues"
+  },
+  "homepage": "https://github.com/ArturStudinskyy/backend-course-2025-7#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  },
+  "dependencies": {
+    "commander": "^14.0.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "multer": "^2.0.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

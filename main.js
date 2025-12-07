@@ -7,10 +7,18 @@ const path = require('path');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
 
+const dbConfig = {
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME
+};
+
 const program = new Command();
 
 program
-  .option('-H, --host <host>', 'адреса сервера', process.env.HOST || '0.0.0.0')
+  .option('-H, --host <host>', 'адреса сервера', process.env.HOST || 'localhost')
   .option('-p, --port <port>', 'порт сервера', process.env.PORT || 3000)
   .option(
     '-c, --cache <path>',
